@@ -1,0 +1,973 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>F2 CET5 P.110-111 Practice</title>
+  <style>
+    :root {
+      --primary-color: #0ea5e9;
+      --primary-hover: #0284c7;
+      --secondary-color: #38bdf8;
+      --accent-color: #bae6fd;
+      --success-color: #10b981;
+      --danger-color: #ef4444;
+      --bg-gradient: linear-gradient(135deg, #e0f2fe 0%, #bae6fd 50%, #f0f9ff 100%);
+      --card-bg: rgba(255, 255, 255, 0.94);
+      --text-color: #0f172a;
+      --border-radius: 24px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: "Comic Sans MS", "Chalkboard SE", "YuGothic", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+    
+    body { 
+      background: var(--bg-gradient); 
+      background-attachment: fixed;
+      color: var(--text-color);
+      max-width: 600px; 
+      margin: 0 auto; 
+      padding: 18px 15px;
+      min-height: 100vh;
+    }
+
+    h1 { 
+      text-align: center; 
+      font-size: 2rem; 
+      margin-bottom: 20px; 
+      color: #0369a1;
+      text-shadow: 2px 2px 0px #ffffff, 4px 4px 0px #e0f2fe;
+      letter-spacing: 1px;
+    }
+
+    h2 { 
+      font-size: 1.15rem; 
+      margin-bottom: 14px; 
+      color: #0284c7; 
+      border-bottom: 2px dashed #bae6fd; 
+      padding-bottom: 8px; 
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .card-box {
+      background: var(--card-bg);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border: 3px solid #ffffff;
+      border-radius: var(--border-radius);
+      padding: 22px;
+      box-shadow: 0 10px 25px rgba(14, 165, 233, 0.15);
+      margin-bottom: 18px;
+    }
+
+    .form-group { margin-bottom: 16px; }
+    .form-group label { display: block; font-weight: bold; margin-bottom: 8px; font-size: 0.95rem; color: #0369a1; }
+    .form-group input, .form-group select {
+      width: 100%;
+      padding: 12px 16px;
+      background: #f0f9ff;
+      border: 2px solid #bae6fd;
+      border-radius: 16px;
+      font-size: 0.95rem;
+      color: #0f172a;
+      outline: none;
+      transition: all 0.25s ease;
+      font-weight: bold;
+    }
+    .form-group input:focus, .form-group select:focus { 
+      border-color: var(--primary-color); 
+      background: #ffffff;
+      box-shadow: 0 0 0 4px rgba(14, 165, 233, 0.2);
+    }
+
+    .mode-selector { display: flex; gap: 8px; margin-top: 5px; }
+    .mode-btn {
+      flex: 1;
+      padding: 12px 5px;
+      border: 2px solid #bae6fd;
+      background: #f0f9ff;
+      color: #0369a1;
+      border-radius: 16px;
+      font-weight: bold;
+      font-size: 0.88rem;
+      cursor: pointer;
+      text-align: center;
+      transition: all 0.2s ease;
+      box-shadow: 0 4px 0 #7dd3fc;
+    }
+    .mode-btn:active {
+      transform: translateY(2px);
+      box-shadow: 0 2px 0 #7dd3fc;
+    }
+    .mode-btn.active {
+      border-color: #0284c7;
+      background: #e0f2fe;
+      color: #0369a1;
+      box-shadow: 0 4px 0 #38bdf8;
+    }
+
+    .start-btn {
+      width: 100%;
+      padding: 15px;
+      background: linear-gradient(135deg, #38bdf8 0%, #7dd3fc 100%);
+      color: #0c4a6e;
+      border: 3px solid #ffffff;
+      border-radius: 20px;
+      font-size: 1.15rem;
+      font-weight: 800;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      box-shadow: 0 6px 0 #0284c7, 0 10px 15px rgba(14, 165, 233, 0.25);
+      margin-top: 8px;
+    }
+    .start-btn:active { 
+      transform: translateY(4px); 
+      box-shadow: 0 2px 0 #0284c7, 0 5px 10px rgba(14, 165, 233, 0.25);
+    }
+
+    .leaderboard-table { width: 100%; border-collapse: collapse; margin-top: 8px; font-size: 0.9rem; text-align: center; }
+    .leaderboard-table th, .leaderboard-table td { padding: 10px 4px; border-bottom: 2px dashed #e0f2fe; }
+    .leaderboard-table th { background-color: #f0f9ff; color: #0369a1; border-radius: 8px; }
+    .leaderboard-table tr:nth-child(1) td { font-weight: bold; color: #d97706; }
+    .leaderboard-table tr:nth-child(2) td { font-weight: bold; color: #64748b; }
+    .leaderboard-table tr:nth-child(3) td { font-weight: bold; color: #b45309; }
+
+    #game-view { display: none; }
+
+    .top-nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 12px;
+    }
+
+    .home-btn {
+      padding: 8px 16px;
+      background: #ffffff;
+      border: 2px solid #bae6fd;
+      border-radius: 14px;
+      color: #0369a1;
+      font-weight: bold;
+      cursor: pointer;
+      box-shadow: 0 3px 0 #7dd3fc;
+      transition: all 0.15s ease;
+    }
+    .home-btn:active { transform: translateY(2px); box-shadow: 0 1px 0 #7dd3fc; }
+
+    .status-bar {
+      display: flex;
+      justify-content: space-between;
+      background: #ffffff;
+      border: 3px solid #bae6fd;
+      color: #0f172a;
+      padding: 12px 18px;
+      border-radius: 20px;
+      margin-bottom: 18px;
+      font-size: 0.95rem;
+      font-weight: bold;
+      box-shadow: 0 4px 10px rgba(14, 165, 233, 0.1);
+    }
+
+    .word-prompt { font-size: 1.2rem; margin-bottom: 12px; font-weight: bold; text-align: center; line-height: 1.5; color: #0f172a; }
+    .phonetic { color: #0284c7; font-size: 1.05rem; margin-bottom: 14px; text-align: center; font-family: "Lucida Sans Unicode", "Arial Unicode MS", sans-serif; font-weight: 600; }
+
+    .letters-container { display: flex; justify-content: center; gap: 8px; margin: 20px 0; flex-wrap: wrap; cursor: pointer; pointer-events: none; }
+    .letter-box { width: 34px; height: 44px; border-bottom: 4px solid #bae6fd; font-size: 1.35rem; font-weight: bold; text-align: center; line-height: 44px; text-transform: lowercase; color: #0f172a; border-radius: 6px; }
+    .letter-box.active { border-bottom-color: var(--primary-color); background: #e0f2fe; }
+    .letter-box.correct { border-bottom-color: var(--success-color); color: #15803d; background: #f0fdf4; }
+    .letter-box.wrong { border-bottom-color: var(--danger-color); color: var(--danger-color); background: #fef2f2; }
+
+    #spelling-area { position: relative; min-height: 80px; }
+    #hidden-input { 
+      position: absolute; 
+      top: 0; 
+      left: 0; 
+      width: 100%; 
+      height: 100%; 
+      opacity: 0.01; 
+      z-index: 10; 
+      border: none;
+      background: transparent;
+      color: transparent;
+      cursor: default;
+    }
+
+    .lock-badge {
+      text-align: center;
+      font-size: 0.85rem;
+      color: #64748b;
+      margin-top: 8px;
+      font-weight: bold;
+      display: none;
+    }
+
+    .options-grid { display: grid; grid-template-columns: 1fr; gap: 12px; margin-top: 15px; }
+    .option-btn { 
+      padding: 14px; 
+      border: 2px solid #bae6fd; 
+      border-radius: 16px; 
+      background: #ffffff; 
+      color: #0f172a;
+      font-size: 0.95rem; 
+      font-weight: 600;
+      text-align: left; 
+      cursor: pointer; 
+      transition: all 0.2s ease;
+      box-shadow: 0 3px 0 #7dd3fc;
+      position: relative;
+      z-index: 10;
+    }
+    .option-btn:not(:disabled):active { transform: translateY(2px); box-shadow: 0 1px 0 #7dd3fc; }
+    .option-btn:disabled { cursor: default; opacity: 0.92; }
+    .option-btn.correct { background: #dcfce7; color: #166534; border-color: #86efac; box-shadow: 0 3px 0 #4ade80; opacity: 1; }
+    .option-btn.wrong { background: #ffe4e6; color: #9f1239; border-color: #fca5a5; box-shadow: 0 3px 0 #f87171; opacity: 1; }
+
+    .nav-control { display: flex; gap: 10px; margin-top: 18px; position: relative; z-index: 10; }
+    .btn { 
+      flex: 1; 
+      padding: 12px; 
+      border: none; 
+      border-radius: 16px; 
+      background: #94a3b8; 
+      color: white; 
+      font-weight: bold; 
+      cursor: pointer; 
+      text-align: center;
+      box-shadow: 0 4px 0 #64748b;
+      transition: all 0.15s ease;
+    }
+    .btn:active { transform: translateY(2px); box-shadow: 0 2px 0 #64748b; }
+    .btn-primary { background: #0ea5e9; box-shadow: 0 4px 0 #0284c7; }
+    .btn-primary:active { box-shadow: 0 2px 0 #0284c7; }
+    .btn-success { background: #10b981; box-shadow: 0 4px 0 #047857; }
+    .btn-success:active { box-shadow: 0 2px 0 #047857; }
+
+    .speaker-btn { 
+      background: #e0f2fe; 
+      border: 2px solid #bae6fd; 
+      border-radius: 50%;
+      width: 38px;
+      height: 38px;
+      font-size: 1.1rem; 
+      cursor: pointer; 
+      vertical-align: middle; 
+      margin-left: 8px; 
+      position: relative; 
+      z-index: 20; 
+      transition: transform 0.2s;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+    }
+    .speaker-btn:active { transform: scale(0.9); }
+
+    .mistake-item {
+      background: #ffffff;
+      border: 2px solid #bae6fd;
+      border-radius: 16px;
+      padding: 14px;
+      margin-bottom: 10px;
+      text-align: left;
+    }
+    .mistake-word { font-weight: bold; color: #0284c7; font-size: 1.1rem; }
+    .mistake-cn { color: #475569; font-size: 0.95rem; margin-top: 4px; }
+    .clear-btn {
+      font-size: 0.8rem;
+      padding: 4px 10px;
+      background: #e0f2fe;
+      color: #0369a1;
+      border: 1px solid #bae6fd;
+      border-radius: 10px;
+      cursor: pointer;
+    }
+
+    .modal { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.4); backdrop-filter: blur(6px); justify-content: center; align-items: center; z-index: 100; }
+    .modal-content { background: #ffffff; border: 4px solid #bae6fd; padding: 28px; border-radius: 28px; width: 90%; max-width: 400px; text-align: center; color: #0f172a; box-shadow: 0 20px 30px rgba(0,0,0,0.15); }
+  </style>
+</head>
+<body>
+
+  <!-- ==================== 首頁大廳 (LOBBY) ==================== -->
+  <div id="lobby-view">
+    <h1>☁️ F2 CET5 P.110-111 ✈️</h1>
+
+    <div class="card-box">
+      <div class="form-group">
+        <label>英文名：</label>
+        <input type="text" id="player-name" placeholder="請輸入英文名 (例如: Jenny)" autocomplete="off">
+      </div>
+      <div class="form-group">
+        <label>班號：</label>
+        <input type="text" id="player-seat" inputmode="numeric" pattern="[0-9]*" placeholder="請輸入班號數字 (例如: 01)" autocomplete="off">
+      </div>
+
+      <div class="form-group">
+        <label>練習模式：</label>
+        <div class="mode-selector">
+          <button type="button" class="mode-btn active" onclick="selectMode('spelling', this)">聽寫拼字</button>
+          <button type="button" class="mode-btn" onclick="selectMode('matching', this)">中文配對</button>
+          <button type="button" class="mode-btn" onclick="selectMode('sentence', this)">例句填空</button>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label>單詞範圍：</label>
+        <select id="group-select" onchange="fetchLeaderboard()">
+          <option value="p.110">CET5 p.110 (aeroplane ~ crush，共 11 題)</option>
+          <option value="p.111">CET5 p.111 (strike ~ universe，共 13 題)</option>
+          <option value="CET5全部">CET5 全部 (p.110-111 隨機抽 10 題)</option>
+        </select>
+      </div>
+
+      <button type="button" class="start-btn" onclick="startGame()">🚀 開始挑戰 (進入計時)</button>
+    </div>
+
+    <div class="card-box">
+      <h2>
+        <span>🏆 即時排行榜</span>
+        <button type="button" class="clear-btn" style="color:#0369a1; background:#e0f2fe; border-color:#bae6fd;" onclick="fetchLeaderboard()">🔄 重新整理</button>
+      </h2>
+      <table class="leaderboard-table">
+        <thead>
+          <tr>
+            <th>排名</th>
+            <th>英文名(班號)</th>
+            <th>得分</th>
+            <th>用時</th>
+          </tr>
+        </thead>
+        <tbody id="lobby-leaderboard-body"></tbody>
+      </table>
+    </div>
+
+    <div class="card-box">
+      <h2>
+        <span>📕 累積錯題本</span>
+        <button type="button" class="clear-btn" onclick="clearMistakes()">清空錯題本</button>
+      </h2>
+      <div id="mistakes-container"></div>
+    </div>
+  </div>
+
+
+  <!-- ==================== 遊戲挑戰頁面 (GAME) ==================== -->
+  <div id="game-view">
+    <div class="top-nav">
+      <button type="button" class="home-btn" onclick="confirmBackToLobby()">🏠 返回首頁</button>
+    </div>
+
+    <div class="status-bar">
+      <span id="player-tag">玩家: --</span>
+      <span id="timer-text">⏱️ 00:00</span>
+      <span id="progress-text">1 / 10</span>
+    </div>
+
+    <div class="card-box" id="main-card-box" onclick="focusInput()">
+      <div id="prompt-area" class="word-prompt">載入中...</div>
+      <div id="phonetic-area" class="phonetic"></div>
+
+      <div id="spelling-area">
+        <div id="letters-container" class="letters-container"></div>
+        <input type="text" id="hidden-input" autocomplete="off" autocapitalize="off" spellcheck="false">
+      </div>
+
+      <div id="options-area" class="options-grid" style="display: none;"></div>
+      <div id="lock-badge" class="lock-badge">🔒 此題已作答並鎖定，無法更改答案</div>
+    </div>
+
+    <div class="nav-control">
+      <button type="button" class="btn" id="prev-btn" onclick="prevQuestion()">⬅️ 上一題</button>
+      <button type="button" class="btn btn-primary" id="next-btn" onclick="nextQuestion()">下一題 ➡️</button>
+      <button type="button" class="btn btn-success" id="submit-btn" style="display: none;" onclick="finishGame()">🏁 完成結算</button>
+    </div>
+  </div>
+
+
+  <div id="result-modal" class="modal">
+    <div class="modal-content">
+      <h2 style="justify-content: center; font-size: 1.5rem;">🎉 挑戰完成！</h2>
+      <p id="result-desc" style="margin: 18px 0; font-size: 1.15rem; font-weight: bold; color: #0f172a;"></p>
+      <p id="upload-status" style="font-size: 0.9rem; color: #64748b; margin-bottom: 18px;">成績上傳中...</p>
+      <button type="button" class="start-btn" onclick="backToLobby()">返回首頁</button>
+    </div>
+  </div>
+
+
+  <script>
+    const rawData = [
+      // CET5 p.110 (11 words) - 自然語境 + 精準搭配 (Collocations)
+      { id: 1, page: "p.110", word: "aeroplane", phonetic: "/ˈeərəpleɪn/", cn: "n. 飛機", a2_sentence: "My little brother loves making paper ______s and flying them across the living room.", sentence_cn: "我的小弟弟喜歡摺紙飛機，並在客廳裡放飛它們。", sentence_hint: "我的小弟弟喜歡摺紙 ______（paper ______），並在客廳裡放飛它們（請填單數）。" },
+      { id: 2, page: "p.110", word: "aircraft", phonetic: "/ˈeəkrɑːft/", cn: "n. 飛機；航空器", a2_sentence: "All military ______ must be checked carefully by engineers before they leave the airbase.", sentence_cn: "所有軍用航空器在離開空軍基地前都必須經過工程師仔細檢查。", sentence_hint: "所有軍用 ______（military ______）在離開空軍基地前都必須經過工程師仔細檢查（單複數同形）。" },
+      { id: 3, page: "p.110", word: "helicopter", phonetic: "/ˈhelɪkɒptə/", cn: "n. 直升機", a2_sentence: "Because there was no runway on the small island, the rescue team arrived by ______.", sentence_cn: "因為小島上沒有跑道，救援隊搭乘直升機抵達。", sentence_hint: "因為小島上沒有跑道，救援隊搭乘 ______ 抵達。" },
+      { id: 4, page: "p.110", word: "jet", phonetic: "/dʒet/", cn: "n. 噴氣式飛機；噴射口", a2_sentence: "A fighter ______ roared across the sky at twice the speed of sound during the air show.", sentence_cn: "在航空展期間，一架噴氣式戰鬥機以兩倍音速呼嘯劃過天空。", sentence_hint: "在航空展期間，一架噴氣式戰鬥機（fighter ______）以兩倍音速呼嘯劃過天空。" },
+      { id: 5, page: "p.110", word: "aerial", phonetic: "/ˈeəriəl/", cn: "adj. 從飛機上的；空中的", a2_sentence: "These amazing ______ photos of the Great Wall were taken from a small plane.", sentence_cn: "這些令人驚嘆的長城航拍（空中）照片是從一架小飛機上拍攝的。", sentence_hint: "這些令人驚嘆的長城 ______ 照片（______ photos）是從一架小飛機上拍攝的。" },
+      { id: 6, page: "p.110", word: "aviation", phonetic: "/ˌeɪviˈeɪʃn/", cn: "n. 航空技術；航空", a2_sentence: "The Wright brothers changed the history of ______ when they built their first flying machine in 1903.", sentence_cn: "萊特兄弟在 1903 年建造出第一台飛行器時，改變了航空史。", sentence_hint: "萊特兄弟在 1903 年建造出第一台飛行器時，改變了 ______ 史（history of ______）。" },
+      { id: 7, page: "p.110", word: "flight", phonetic: "/flaɪt/", cn: "n. 航班；飛行；逃走", a2_sentence: "Please hurry up, or we will miss our ______ to London at 8:30 a.m.!", sentence_cn: "請快一點，否則我們會錯過早上 8:30 飛往倫敦的航班！", sentence_hint: "請快一點，否則我們會錯過早上 8:30 飛往倫敦的 ______（miss our ______）！" },
+      { id: 8, page: "p.110", word: "airline", phonetic: "/ˈeəlaɪn/", cn: "n. 航空公司", a2_sentence: "My cousin works as a flight attendant for an international ______ based in Hong Kong.", sentence_cn: "我的表姐在一家總部位於香港的國際航空公司擔任空服員。", sentence_hint: "我的表姐在一家總部位於香港的國際 ______（international ______）擔任空服員。" },
+      { id: 9, page: "p.110", word: "wreck", phonetic: "/rek/", cn: "n. 遭嚴重毀壞的車（或飛機等）；交通事故；破壞", a2_sentence: "After hitting the tree, the sports car was a total ______, and nobody could repair it.", sentence_cn: "撞上大樹後，這輛跑車成了一堆完全報廢的殘骸，沒有人能修好它。", sentence_hint: "撞上大樹後，這輛跑車成了一堆完全報廢的 ______（a total ______），沒有人能修好它。" },
+      { id: 10, page: "p.110", word: "crash", phonetic: "/kræʃ/", cn: "v. (車)碰撞，(飛機)墜毀；猛撞 n. 撞車事故，(飛機)墜毀", a2_sentence: "Luckily, nobody was hurt in the car ______ on the highway yesterday morning.", sentence_cn: "幸運的是，昨天早上高速公路上的這起撞車事故中沒有人受傷。", sentence_hint: "幸運的是，昨天早上高速公路上的這起 ______（car ______）中沒有人受傷。" },
+      { id: 11, page: "p.110", word: "crush", phonetic: "/krʌʃ/", cn: "v. 壓碎，碾碎；鎮壓 n. 擁擠的人群", a2_sentence: "I lost my left shoe in the ______ of people trying to get onto the crowded subway train.", sentence_cn: "在試圖擠上擁擠地鐵列車的人群中，我弄丟了左腳的鞋子。", sentence_hint: "在試圖擠上擁擠地鐵列車的 ______（______ of people）中，我弄丟了左腳的鞋子。" },
+
+      // CET5 p.111 (13 words) - 自然語境 + 精準搭配 (Collocations)
+      { id: 12, page: "p.111", word: "strike", phonetic: "/straɪk/", cn: "v. 罷工；撞；打 n. 罷工", a2_sentence: "No buses are running today because the drivers are on ______ for higher wages.", sentence_cn: "今天沒有巴士行駛，因為司機們為了爭取更高工資正在罷工。", sentence_hint: "今天沒有巴士行駛，因為司機們為了爭取更高工資正在 ______（on ______）。" },
+      { id: 13, page: "p.111", word: "smash", phonetic: "/smæʃ/", cn: "v. 打碎；(使)猛烈撞擊", a2_sentence: "Be careful with that glass vase—if you drop it, it will ______ on the stone floor.", sentence_cn: "小心那個玻璃花瓶——如果你摔落它，它會在石地板上摔得粉碎。", sentence_hint: "小心那個玻璃花瓶——如果你摔落它，它會在石地板上 ______。" },
+      { id: 14, page: "p.111", word: "dash", phonetic: "/dæʃ/", cn: "v. 猛衝；猛撞 n. 猛衝", a2_sentence: "When the rain started pouring down, everyone made a quick ______ for the nearest shop.", sentence_cn: "當大雨傾盆而下時，每個人都迅速猛衝向最近的商店躲雨。", sentence_hint: "當大雨傾盆而下時，每個人都迅速作了一個 ______（made a quick ______）跑向最近的商店。" },
+      { id: 15, page: "p.111", word: "steward", phonetic: "/ˈstjuːəd/", cn: "n. 乘務員，服務員", a2_sentence: "I asked the ______ for a glass of water, and he kindly brought it to my seat.", sentence_cn: "我向那位男乘務員要了一杯水，他親切地把水送到了我的座位上。", sentence_hint: "我向那位 ______ 要了一杯水，他（he）親切地把水送到了我的座位上。" },
+      { id: 16, page: "p.111", word: "stewardess", phonetic: "/ˌstjuːəˈdes/", cn: "n. 女乘務員，空中小姐", a2_sentence: "Before takeoff, the ______ smiled and reminded passengers to turn off their mobile phones.", sentence_cn: "起飛前，那位空中小姐微笑著提醒乘客關掉手機。", sentence_hint: "起飛前，那位 ______（空中小姐）微笑著提醒乘客關掉手機。" },
+      { id: 17, page: "p.111", word: "pilot", phonetic: "/ˈpaɪlət/", cn: "n. 領航員；飛行員", a2_sentence: "The ______ announced over the speaker that our plane would land in Beijing in twenty minutes.", sentence_cn: "機長（飛行員）透過廣播宣布我們的飛機將在二十分鐘後降落北京。", sentence_hint: "______（機長／飛行員）透過廣播宣布我們的飛機將在二十分鐘後降落北京。" },
+      { id: 18, page: "p.111", word: "astronaut", phonetic: "/ˈæstrənɔːt/", cn: "n. 宇航員", a2_sentence: "Neil Armstrong became the first ______ to walk on the Moon in July 1969.", sentence_cn: "尼爾·阿姆斯壯在 1969 年 7 月成為第一位在月球上漫步的宇航員。", sentence_hint: "尼爾·阿姆斯壯在 1969 年 7 月成為第一位在月球上漫步的 ______。" },
+      { id: 19, page: "p.111", word: "spaceship", phonetic: "/ˈspeɪsʃɪp/", cn: "n. 宇宙飛船", a2_sentence: "In my favourite sci-fi story, the hero travels across the galaxy in a silver ______.", sentence_cn: "在我最喜歡的科幻故事裡，主角乘坐一艘銀色的宇宙飛船穿越銀河系。", sentence_hint: "在我最喜歡的科幻故事裡，主角乘坐一艘銀色的 ______穿越銀河系。" },
+      { id: 20, page: "p.111", word: "spacecraft", phonetic: "/ˈspeɪskrɑːft/", cn: "n. 航天器，宇宙飛船", a2_sentence: "The Apollo 11 ______ safely carried three astronauts to the Moon and back to Earth.", sentence_cn: "阿波羅 11 號航天器安全地將三名宇航員送往月球並返回地球。", sentence_hint: "阿波羅 11 號 ______安全地將三名宇航員送往月球並返回地球。" },
+      { id: 21, page: "p.111", word: "satellite", phonetic: "/ˈsætəlaɪt/", cn: "n. 衛星；人造衛星", a2_sentence: "We can watch live football matches from Europe thanks to a communications ______ in space.", sentence_cn: "多虧了太空中的通訊衛星，我們才能觀看來自歐洲的現場足球比賽。", sentence_hint: "多虧了太空中的通訊 ______（communications ______），我們才能觀看來自歐洲的現場足球比賽。" },
+      { id: 22, page: "p.111", word: "orbit", phonetic: "/ˈɔːbɪt/", cn: "n. (天體等運行的)軌道 v. 環繞……運行", a2_sentence: "It takes the Earth 365 days to complete one full ______ around the Sun.", sentence_cn: "地球繞太陽運行完整的一圈軌道需要 365 天。", sentence_hint: "地球繞太陽運行完整的一圈 ______（______ around the Sun）需要 365 天。" },
+      { id: 23, page: "p.111", word: "solar", phonetic: "/ˈsəʊlə/", cn: "adj. 太陽的；太陽能的", a2_sentence: "There are eight planets in our ______ system, and Earth is the third one from the Sun.", sentence_cn: "我們的太陽系裡有八大行星，地球是距離太陽第三近的一顆。", sentence_hint: "我們的 ______ 系（______ system）裡有八大行星，地球是距離太陽第三近的一顆。" },
+      { id: 24, page: "p.111", word: "universe", phonetic: "/ˈjuːnɪvɜːs/", cn: "n. 宇宙；經驗體系", a2_sentence: "How many stars are there in the ______ ?", sentence_cn: "在宇宙中有多少粒星星？", sentence_hint: "在 ______中有多少粒星星？" }
+    ];
+
+    let selectedMode = 'spelling';
+    let quizList = [];
+    let quizListOptions = [];
+    let currentIndex = 0;
+    let userAnswers = {};
+    let lockedQuestions = {};
+
+    let timerInterval = null;
+    let secondsElapsed = 0;
+
+    let globalLeaderboard = [];
+    let localMistakes = JSON.parse(localStorage.getItem('f2_cet5_p110111_mistakes') || '[]');
+
+    const GOOGLE_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbwHih1CZYJHFHyYIGaIj6sbqtan3_Z7TP4P8QIAPtCmJypYaP2shGbr_YXEoQVPfY0/exec";
+
+    let synth = window.speechSynthesis;
+    let dictionaryVoice = null;
+
+    function initVoices() {
+      if ('speechSynthesis' in window) {
+        let voices = synth.getVoices();
+        dictionaryVoice = voices.find(v => v.lang.includes('en-US') && (v.name.includes('Google') || v.name.includes('Natural') || v.name.includes('Samantha') || v.name.includes('Premium'))) 
+                          || voices.find(v => v.lang.includes('en-US')) 
+                          || voices.find(v => v.lang.startsWith('en'));
+      }
+    }
+
+    if ('speechSynthesis' in window) {
+      speechSynthesis.onvoiceschanged = initVoices;
+      initVoices();
+    }
+
+    function setupPlayerInputs() {
+      const nameInput = document.getElementById('player-name');
+      const seatInput = document.getElementById('player-seat');
+
+      if (nameInput) {
+        nameInput.addEventListener('input', (e) => {
+          // 僅允許英文字母、空格、連字號與撇號，過濾中文字元與數字
+          const filtered = e.target.value.replace(/[^A-Za-z\s'-]/g, '');
+          if (e.target.value !== filtered) {
+            e.target.value = filtered;
+          }
+        });
+      }
+
+      if (seatInput) {
+        seatInput.addEventListener('input', (e) => {
+          // 班號僅允許數字 0-9
+          const filtered = e.target.value.replace(/[^0-9]/g, '');
+          if (e.target.value !== filtered) {
+            e.target.value = filtered;
+          }
+        });
+      }
+    }
+
+    window.onload = function() {
+      setupPlayerInputs();
+      fetchLeaderboard();
+      renderMistakes();
+      setupSpellingInputListener();
+    };
+
+    function selectMode(mode, btnElem) {
+      selectedMode = mode;
+      document.querySelectorAll('.mode-btn').forEach(b => b.classList.remove('active'));
+      btnElem.classList.add('active');
+      renderLobbyLeaderboard();
+    }
+
+    function shuffleArray(arr) {
+      let a = [...arr];
+      for (let i = a.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [a[i], a[j]] = [a[j], a[i]];
+      }
+      return a;
+    }
+
+    function fetchLeaderboard() {
+      const tbody = document.getElementById('lobby-leaderboard-body');
+      tbody.innerHTML = `<tr><td colspan="4" style="color:#64748b; padding:12px;">⏳ 排行榜同步中...</td></tr>`;
+
+      fetch(GOOGLE_SCRIPT_URL, { method: 'GET', redirect: 'follow' })
+      .then(res => {
+        if (!res.ok) throw new Error("網路回應不正常");
+        return res.json();
+      })
+      .then(data => {
+        globalLeaderboard = data;
+        renderLobbyLeaderboard();
+      })
+      .catch(err => {
+        console.error("雲端數據加載失敗:", err);
+        tbody.innerHTML = `<tr><td colspan="4" style="color:#ef4444; padding:12px;">⚠️ 排行榜載入失敗，請檢查網路或 URL 設定</td></tr>`;
+      });
+    }
+
+    function renderLobbyLeaderboard() {
+      const tbody = document.getElementById('lobby-leaderboard-body');
+      tbody.innerHTML = '';
+
+      const selectedGroupVal = document.getElementById('group-select').value.trim(); 
+      const modeTextMap = { 'spelling': '聽寫拼字', 'matching': '中文配對', 'sentence': '例句填空' };
+      const currentModeText = modeTextMap[selectedMode];
+
+      function parseRangeKey(str) {
+        if (!str) return 'cet5_all';
+        let s = String(str).toLowerCase().replace(/\s+/g, '');
+        if (s.includes('110-111') || s.includes('全') || s.includes('all')) return 'cet5_all';
+        if (s.includes('110')) return 'p.110';
+        if (s.includes('111')) return 'p.111';
+        return 'cet5_all';
+      }
+
+      const targetGroupKey = parseRangeKey(selectedGroupVal);
+
+      const filtered = globalLeaderboard.filter(i => {
+        const itemGroupKey = parseRangeKey(i.group);
+        const isGroupMatch = (itemGroupKey === targetGroupKey);
+        
+        const itemMode = String(i.mode || '').replace(/\s+/g, '').toLowerCase();
+        const targetMode = currentModeText.replace(/\s+/g, '').toLowerCase();
+        const isModeMatch = (itemMode === targetMode) || (itemMode === selectedMode.toLowerCase());
+
+        return isGroupMatch && isModeMatch;
+      });
+
+      filtered.sort((a, b) => {
+        if (Number(b.score) !== Number(a.score)) {
+          return Number(b.score) - Number(a.score);
+        }
+        return Number(a.time) - Number(b.time);
+      });
+
+      if (filtered.length === 0) {
+        tbody.innerHTML = `<tr><td colspan="4" style="color:#94a3b8; padding:12px;">該分類無紀錄，成為第一個挑戰者吧！</td></tr>`;
+        return;
+      }
+
+      filtered.slice(0, 10).forEach((item, index) => {
+        const tr = document.createElement('tr');
+        let badge = index + 1;
+        if (index === 0) badge = '🥇 1';
+        else if (index === 1) badge = '🥈 2';
+        else if (index === 2) badge = '🥉 3';
+
+        tr.innerHTML = `
+          <td>${badge}</td>
+          <td>${item.name} (${item.seat})</td>
+          <td><b>${item.score}</b> 分</td>
+          <td>${formatTime(Number(item.time))}</td>
+        `;
+        tbody.appendChild(tr);
+      });
+    }
+
+    function renderMistakes() {
+      const container = document.getElementById('mistakes-container');
+      container.innerHTML = '';
+
+      if (localMistakes.length === 0) {
+        container.innerHTML = `<p style="color:#94a3b8; text-align:center; padding:10px;">目前沒有錯題紀錄，繼續保持！👍</p>`;
+        return;
+      }
+
+      localMistakes.forEach((item) => {
+        const div = document.createElement('div');
+        div.className = 'mistake-item';
+        div.innerHTML = `
+          <div class="mistake-word">${item.word} <span style="font-size:0.85rem; color:#2563eb; font-weight:normal;">${item.phonetic}</span> <button type="button" class="speaker-btn" style="width:28px;height:28px;font-size:0.8rem;" onclick="speakWord('${item.word}')">🔊</button></div>
+          <div class="mistake-cn">${item.cn}</div>
+        `;
+        container.appendChild(div);
+      });
+    }
+
+    function clearMistakes() {
+      if (confirm('確定要清空錯題本嗎？')) {
+        localMistakes = [];
+        localStorage.setItem('f2_cet5_p110111_mistakes', JSON.stringify([]));
+        renderMistakes();
+      }
+    }
+
+    function addMistake(item) {
+      if (!localMistakes.some(m => m.id === item.id)) {
+        localMistakes.push(item);
+        localStorage.setItem('f2_cet5_p110111_mistakes', JSON.stringify(localMistakes));
+      }
+    }
+
+    function startGame() {
+      const name = document.getElementById('player-name').value.trim();
+      const seat = document.getElementById('player-seat').value.trim();
+
+      if (!name) {
+        alert('請輸入英文名（例如: Jenny）！');
+        return;
+      }
+
+      if (!/^[A-Za-z][A-Za-z\s'-]*$/.test(name)) {
+        alert('名字請使用英文字母輸入（例如: Jenny）！');
+        return;
+      }
+
+      if (!seat || !/^[0-9]+$/.test(seat)) {
+        alert('班號只能輸入數字（例如: 01）！');
+        return;
+      }
+
+      const groupVal = document.getElementById('group-select').value;
+      
+      if (groupVal === "p.110") {
+        quizList = shuffleArray(rawData.filter(d => d.page === "p.110"));
+      } else if (groupVal === "p.111") {
+        quizList = shuffleArray(rawData.filter(d => d.page === "p.111"));
+      } else {
+        quizList = shuffleArray([...rawData]).slice(0, 10);
+      }
+
+      quizListOptions = [];
+
+      quizList.forEach(item => {
+        const key = selectedMode === 'matching' ? 'cn' : 'word';
+        let options = [item[key]];
+        let otherPool = rawData.filter(d => d.id !== item.id).map(d => d[key]);
+        options = options.concat(shuffleArray(otherPool).slice(0, 3));
+        quizListOptions.push(shuffleArray(options));
+      });
+
+      currentIndex = 0;
+      userAnswers = {};
+      lockedQuestions = {};
+
+      document.getElementById('player-tag').innerText = `👤 ${name} (${seat}號)`;
+      document.getElementById('lobby-view').style.display = 'none';
+      document.getElementById('game-view').style.display = 'block';
+
+      startTimer();
+      loadQuestion(true);
+    }
+
+    function startTimer() {
+      clearInterval(timerInterval);
+      secondsElapsed = 0;
+      timerInterval = setInterval(() => {
+        secondsElapsed++;
+        document.getElementById('timer-text').innerText = `⏱️ ${formatTime(secondsElapsed)}`;
+      }, 1000);
+    }
+
+    function formatTime(secs) {
+      const m = String(Math.floor(secs / 60)).padStart(2, '0');
+      const s = String(secs % 60).padStart(2, '0');
+      return `${m}:${s}`;
+    }
+
+    function loadQuestion(shouldSpeak = true) {
+      const item = quizList[currentIndex];
+      const isLocked = !!lockedQuestions[currentIndex];
+
+      document.getElementById('lock-badge').style.display = isLocked ? 'block' : 'none';
+
+      if (selectedMode !== 'sentence' && shouldSpeak) {
+        speakWord(item.word);
+      } else if (selectedMode === 'sentence') {
+        if ('speechSynthesis' in window) {
+          window.speechSynthesis.cancel();
+        }
+      }
+
+      document.getElementById('progress-text').innerText = `${currentIndex + 1} / ${quizList.length}`;
+      document.getElementById('prev-btn').style.visibility = currentIndex === 0 ? 'hidden' : 'visible';
+      
+      const submitBtn = document.getElementById('submit-btn');
+      const nextBtn = document.getElementById('next-btn');
+
+      if (currentIndex === quizList.length - 1) {
+        nextBtn.style.display = 'none';
+        submitBtn.style.display = 'block';
+      } else {
+        nextBtn.style.display = 'block';
+        submitBtn.style.display = 'none';
+      }
+
+      const spellingArea = document.getElementById('spelling-area');
+      const optionsArea = document.getElementById('options-area');
+
+      if (selectedMode === 'spelling') {
+        spellingArea.style.display = 'block';
+        optionsArea.style.display = 'none';
+
+        document.getElementById('prompt-area').innerHTML = `${item.cn} <button type="button" class="speaker-btn" onclick="event.stopPropagation(); speakWord('${item.word}')">🔊</button>`;
+        document.getElementById('phonetic-area').innerText = item.phonetic;
+
+        const container = document.getElementById('letters-container');
+        container.innerHTML = '';
+        const savedVal = userAnswers[currentIndex] || '';
+
+        const input = document.getElementById('hidden-input');
+        if (input) {
+          input.value = savedVal;
+          input.disabled = isLocked;
+        }
+
+        for (let i = 0; i < item.word.length; i++) {
+          const box = document.createElement('div');
+          box.className = 'letter-box';
+          if (savedVal[i]) box.innerText = savedVal[i];
+          container.appendChild(box);
+        }
+
+        refreshSpellingUI(savedVal, item.word);
+        
+        if (!isLocked) {
+          setTimeout(focusInput, 50);
+        }
+
+      } else if (selectedMode === 'matching') {
+        spellingArea.style.display = 'none';
+        optionsArea.style.display = 'grid';
+
+        document.getElementById('prompt-area').innerHTML = `${item.word} <button type="button" class="speaker-btn" onclick="event.stopPropagation(); speakWord('${item.word}')">🔊</button>`;
+        document.getElementById('phonetic-area').innerText = item.phonetic;
+
+        renderOptions('cn');
+
+      } else if (selectedMode === 'sentence') {
+        spellingArea.style.display = 'none';
+        optionsArea.style.display = 'grid';
+
+        document.getElementById('prompt-area').innerHTML = `
+          <div style="text-align: left; line-height: 1.6; font-size: 1.15rem;">${item.a2_sentence}</div>
+          <div style="font-size: 0.95rem; color: #0369a1; margin-top: 12px; background: #f0f9ff; padding: 10px 14px; border-radius: 12px; border: 1px dashed #bae6fd; text-align: left; font-weight: normal;">
+            💡 <b>句意提示：</b> ${item.sentence_hint || item.sentence_cn}
+          </div>
+        `;
+        document.getElementById('phonetic-area').innerText = "";
+
+        renderOptions('word');
+      }
+    }
+
+    function renderOptions(key) {
+      const container = document.getElementById('options-area');
+      container.innerHTML = '';
+
+      const options = quizListOptions[currentIndex] || [];
+      const currentItem = quizList[currentIndex];
+      const savedAns = userAnswers[currentIndex];
+      const isLocked = !!lockedQuestions[currentIndex];
+
+      document.getElementById('lock-badge').style.display = isLocked ? 'block' : 'none';
+
+      options.forEach(opt => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'option-btn';
+        btn.innerText = opt;
+
+        if (savedAns !== undefined) {
+          if (opt === savedAns) {
+            if (savedAns === currentItem[key]) {
+              btn.classList.add('correct');
+            } else {
+              btn.classList.add('wrong');
+            }
+          }
+          if (opt === currentItem[key] && savedAns !== currentItem[key]) {
+            btn.classList.add('correct');
+          }
+        }
+
+        if (isLocked) {
+          btn.disabled = true;
+        } else {
+          btn.onclick = (e) => {
+            e.stopPropagation();
+            if (lockedQuestions[currentIndex]) return;
+            userAnswers[currentIndex] = opt;
+            lockedQuestions[currentIndex] = true;
+            renderOptions(key);
+          };
+        }
+
+        container.appendChild(btn);
+      });
+    }
+
+    function refreshSpellingUI(val, targetWord) {
+      const boxes = document.querySelectorAll('.letter-box');
+      boxes.forEach((box, i) => {
+        box.classList.remove('active', 'correct', 'wrong');
+        box.innerText = val[i] || '';
+
+        if (val.length === targetWord.length) {
+          if (val === targetWord) box.classList.add('correct');
+          else box.classList.add('wrong');
+        } else {
+          if (i === val.length) box.classList.add('active');
+        }
+      });
+    }
+
+    function setupSpellingInputListener() {
+      const input = document.getElementById('hidden-input');
+      if (!input) return;
+
+      input.addEventListener('input', (e) => {
+        if (selectedMode !== 'spelling') return;
+
+        if (lockedQuestions[currentIndex]) {
+          e.target.value = userAnswers[currentIndex] || '';
+          return;
+        }
+
+        const targetWord = quizList[currentIndex].word;
+        let val = e.target.value.toLowerCase().replace(/[^a-z]/g, '');
+
+        if (val.length > targetWord.length) val = val.slice(0, targetWord.length);
+
+        e.target.value = val;
+        userAnswers[currentIndex] = val;
+        refreshSpellingUI(val, targetWord);
+
+        if (val.length === targetWord.length) {
+          lockedQuestions[currentIndex] = true;
+          input.disabled = true;
+          input.blur();
+          document.getElementById('lock-badge').style.display = 'block';
+        }
+      });
+    }
+
+    function focusInput() {
+      if (selectedMode === 'spelling' && !lockedQuestions[currentIndex]) {
+        const inp = document.getElementById('hidden-input');
+        if (inp && !inp.disabled) {
+          inp.focus();
+        }
+      }
+    }
+
+    function speakWord(text) {
+      if ('speechSynthesis' in window) {
+        window.speechSynthesis.cancel();
+        const msg = new SpeechSynthesisUtterance(text);
+        msg.lang = 'en-US';
+        msg.rate = 0.85;
+        msg.pitch = 1.0;
+
+        if (dictionaryVoice) {
+          msg.voice = dictionaryVoice;
+        }
+
+        window.speechSynthesis.speak(msg);
+      }
+    }
+
+    function prevQuestion() { if (currentIndex > 0) { currentIndex--; loadQuestion(true); } }
+    function nextQuestion() { if (currentIndex < quizList.length - 1) { currentIndex++; loadQuestion(true); } }
+
+    function calculateScore() {
+      let correct = 0;
+      quizList.forEach((item, idx) => {
+        const ans = userAnswers[idx];
+        let isCorrect = false;
+
+        if (selectedMode === 'spelling' || selectedMode === 'sentence') {
+          if (ans === item.word) isCorrect = true;
+        } else if (selectedMode === 'matching') {
+          if (ans === item.cn) isCorrect = true;
+        }
+
+        if (isCorrect) {
+          correct++;
+        } else {
+          addMistake(item);
+        }
+      });
+      return Math.round((correct / quizList.length) * 100);
+    }
+
+    function finishGame() {
+      clearInterval(timerInterval);
+      const score = calculateScore();
+      const name = document.getElementById('player-name').value.trim();
+      const seat = document.getElementById('player-seat').value.trim();
+      const groupVal = document.getElementById('group-select').value;
+      const modeTextMap = { 'spelling': '聽寫拼字', 'matching': '中文配對', 'sentence': '例句填空' };
+      const currentModeText = modeTextMap[selectedMode];
+
+      document.getElementById('result-desc').innerText = `最終得分：${score} 分\n用時：${formatTime(secondsElapsed)}`;
+      document.getElementById('result-modal').style.display = 'flex';
+
+      const payload = {
+        name: name,
+        seat: seat,
+        group: groupVal,
+        mode: currentModeText,
+        score: score,
+        time: secondsElapsed,
+        timestamp: new Date().toLocaleString()
+      };
+
+      const statusElem = document.getElementById('upload-status');
+      statusElem.innerText = "正在同步成績至雲端...";
+
+      fetch(GOOGLE_SCRIPT_URL, {
+        method: 'POST',
+        mode: 'no-cors',
+        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+        body: JSON.stringify(payload)
+      })
+      .then(() => {
+        statusElem.innerText = "✅ 成績已成功上傳至雲端！";
+        setTimeout(() => {
+          fetchLeaderboard();
+        }, 1500);
+      })
+      .catch((err) => {
+        console.error(err);
+        statusElem.innerText = "⚠️ 網路原因上傳失敗。";
+      });
+    }
+
+    function confirmBackToLobby() {
+      if (confirm('確定要返回首頁嗎？當前挑戰進度將不會儲存。')) {
+        clearInterval(timerInterval);
+        backToLobby();
+      }
+    }
+
+    function backToLobby() {
+      if ('speechSynthesis' in window) {
+        window.speechSynthesis.cancel();
+      }
+      document.getElementById('result-modal').style.display = 'none';
+      document.getElementById('game-view').style.display = 'none';
+      document.getElementById('lobby-view').style.display = 'block';
+      fetchLeaderboard();
+      renderMistakes();
+    }
+  </script>
+</body>
+</html>
